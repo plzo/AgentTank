@@ -1,0 +1,6 @@
+local-only/
+.agent-artifacts/
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

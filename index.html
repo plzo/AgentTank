@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>回响坦克 · Ricochet</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="assets/mark.svg" width="38" height="38" alt=""><div><h1>回响<span>RICOCHET</span></h1><p>让策略，击中回响。</p></div></div>
+    <div class="top-meta"><span class="live-dot"></span><span>本地对战 · 无需联网</span><span class="version" id="version">v1.0.0</span></div>
+    <button class="icon-button" id="help-button" title="操作与规则" aria-label="操作与规则">?</button>
+  </header>
+  <main class="workspace">
+    <aside class="lobby">
+      <div class="section-heading"><span class="eyebrow">BATTLE SETUP</span><span class="tiny-pill">最多 20 辆</span></div>
+      <h2>准备一场交锋</h2>
+      <section class="setup-section"><div class="label-row"><h3>01 <span>选择战场</span></h3><span id="map-count" class="muted"></span></div><div id="map-list" class="map-list"></div></section>
+      <section class="setup-section"><div class="label-row"><h3>02 <span>参赛编队</span></h3><button class="text-button" id="add-team">＋ 编队</button></div><div id="team-list" class="team-list"></div><div class="roster-summary"><span id="tank-total">6 辆坦克</span><span>友军伤害已开启</span></div></section>
+      <section class="human-option"><label><input id="human-enabled" type="checkbox"><span>亲自上场</span></label><select id="human-team" aria-label="真人所属编队"></select><p>替换所选编队的第一辆坦克</p></section>
+      <div class="match-settings"><label>对局时长<select id="time-limit"><option value="90">90 秒</option><option value="150" selected>150 秒</option><option value="240">240 秒</option></select></label><label>地图种子<input id="seed" type="number" min="1" max="999999" value="2048"></label></div>
+      <button class="primary-button" id="start-button"><span>开始对战</span><span>↗</span></button>
+      <div id="setup-error" class="setup-error" role="alert"></div>
+      <div class="bot-tools"><button class="text-button" id="reload-bots">↻ 重载脚本</button><button class="text-button" id="open-bots">打开 bot 文件夹 ↗</button></div>
+      <p class="bot-folder" id="bot-folder"></p>
+    </aside>
+    <section class="battle-section">
+      <div class="arena-toolbar"><div class="arena-title"><span class="eyebrow" id="arena-label">ARENA 01</span><h2 id="arena-name">交叉火线</h2><span id="match-status" class="status-chip">准备就绪</span></div><div class="arena-controls"><button id="speed-button" class="control-button" title="观战速度">1×</button><button id="pause-button" class="control-button" disabled title="暂停 / 继续（空格）">暂停</button><button id="end-button" class="control-button" disabled title="结束当前对局，返回部署">结束</button><button id="restart-button" class="control-button" disabled title="按当前配置重新开局">重开 ↻</button></div></div>
+      <div class="score-strip" id="score-strip" aria-live="polite"></div>
+      <div class="arena-frame" id="arena-frame">
+        <canvas id="arena" width="1200" height="800" aria-label="坦克对战地图"></canvas>
+        <div class="arena-watermark">RICOCHET / TACTICAL SANDBOX</div>
+        <div class="arena-overlay" id="arena-overlay"><div class="overlay-card"><div class="crosshair-symbol">⌖</div><span class="eyebrow">EVERY SHOT HAS AN ECHO</span><h2 id="overlay-title">策略就位，等待交锋。</h2><p id="overlay-text">选好地图与 Agent，让每一次反弹都有意义。</p><button class="primary-button" id="overlay-start">进入战场 <span>↗</span></button></div></div>
+        <div class="arena-bottom"><span><span class="live-dot" id="match-dot"></span><span id="arena-state">等待部署</span></span><span id="round-clock">02:30</span><span id="survivor-count">0 / 0 存活</span></div>
+      </div>
+      <div class="under-arena"><div class="key-hints"><span><kbd>W</kbd><kbd>S</kbd> 前进 / 后退</span><span><kbd>A</kbd><kbd>D</kbd> 车身转向</span><span><i class="mouse-icon"></i> 瞄准 / 左键射击</span><span><kbd>Space</kbd> 暂停</span></div><span class="rule-note">一击摧毁 · 10 发/秒 · 3 次反弹</span></div>
+      <section class="events-panel"><div class="events-heading"><h3>战场动态 <span>FIELD LOG</span></h3><span class="muted" id="bot-status">正在加载 Agent…</span></div><div id="event-log" class="event-log" aria-live="polite"><div class="empty-log">没有多余的生命值。只有走位、准星，以及下一次回响。</div></div></section>
+    </section>
+  </main>
+  <dialog id="help-dialog"><div class="dialog-heading"><div><span class="eyebrow">FIELD MANUAL</span><h2>欢迎来到回响坦克</h2></div><button class="icon-button" id="close-help" aria-label="关闭说明">×</button></div><div class="help-content"><h3>部署与对战</h3><p>选择地图，为 2–4 支编队选择 Bot 和数量，总数不超过 20 辆。同一个脚本可控制多辆坦克；同编队共享脚本内的团队记忆。勾选「亲自上场」即可替换一辆 Bot。</p><h3>操作</h3><p>W / S 前进与倒车，A / D 转动车身；鼠标独立瞄准炮台，按住左键连续射击。空格暂停，R 重新开局。窗口失焦自动暂停。</p><h3>规则</h3><p>命中即摧毁，友军与反弹后的己方子弹同样致命。每辆坦克最多 10 发/秒；子弹最多反弹 3 次，再次撞墙时消失。最后存活的编队获胜，超时按存活数判定，数量相同则平局。</p><h3>编写 Agent</h3><p>将 JavaScript 脚本放入 bot 文件夹，点击「重载脚本」。接口与示例见 docs/BOT_API.md。脚本在独立 Worker 中运行，不提供 Node.js 或系统权限。只加载你信任的脚本；错误或超时会禁用对应脚本的本局控制。</p><p class="muted">暂停与加速只改变比赛时间。观战可 2× 加速；真人对战固定 1×。无联网、无 API Key、无外部模型依赖。</p></div></dialog>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

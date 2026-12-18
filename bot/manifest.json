@@ -1,0 +1,6 @@
+[
+  {"id":"sentinel","name":"哨兵 · Sentinel","file":"sentinel.js"},
+  {"id":"striker","name":"游骑 · Striker","file":"striker.js"},
+  {"id":"flock","name":"蜂群 · Flock","file":"flock.js"},
+  {"id":"bankshot","name":"折射 · Bankshot","file":"bankshot.js"}
+]

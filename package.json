@@ -1,0 +1,21 @@
+{
+  "name": "ricochet-arena",
+  "version": "1.0.0",
+  "description": "Ricochet · 回响坦克 — 离线坦克竞技场",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "author": "Ricochet",
+  "license": "UNLICENSED",
+  "scripts": {
+    "setup": "node tools/setup.mjs",
+    "start": "node tools/run.mjs",
+    "preview": "node tools/preview.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:desktop": "node tools/smoke.mjs",
+    "build": "node tools/build.mjs",
+    "package:portable": "node tools/build.mjs portable",
+    "package:installer": "node tools/build.mjs installer",
+    "icon": "node tools/generate-icon.mjs"
+  }
+}
